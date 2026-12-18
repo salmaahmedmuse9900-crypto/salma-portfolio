@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="so" class="scroll-smooth dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Portfolio - Salma Ahmed  | Software Engineer</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: { extend: {
+        colors: { primary: {50:'#eff6ff',100:'#dbeafe',500:'#3b82f6',600:'#2563eb',700:'#1d4ed8'}, accent:'#8b5cf6' },
+        animation: {'pulse-slow':'pulse 3s cubic-bezier(0.4,0,0.6,1) infinite','float':'float 4s ease-in-out infinite'},
+        keyframes: {float:{'0%, 100%':{transform:'translateY(0px)'},'50%':{transform:'translateY(-10px)'}}}
+      }}
+    };
+  </script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body class="bg-slate-50 dark:bg-slate-950 text-slate-800 dark:text-slate-100 transition-colors duration-300 relative min-h-screen">
+  <div id="toast" class="fixed bottom-5 right-5 z-50 translate-y-20 opacity-0 transition-all duration-300 pointer-events-none flex items-center gap-3 bg-slate-900 dark:bg-slate-100 text-white dark:text-slate-900 px-5 py-3.5 rounded-xl shadow-2xl">
+    <i class="fas fa-circle-check text-green-400 text-xl"></i><span id="toast-message" class="font-medium text-sm">Fariintaada waa la diray!</span>
+  </div>
+
+  <button id="open-editor-btn" class="fixed bottom-6 left-6 z-40 bg-gradient-to-r from-blue-600 to-indigo-600 text-white px-4 py-3 rounded-2xl shadow-xl flex items-center gap-2 text-sm font-bold border border-white/20 hover:scale-105 transition">
+    <i class="fas fa-pen-to-square text-lg"></i><span class="hidden sm:inline">Gali Macluumaadkaaga</span>
+  </button>
+
+  <div id="editor-modal" class="fixed inset-0 z-50 flex justify-start bg-slate-950/70 backdrop-blur-sm hidden opacity-0 transition-opacity duration-300">
+    <div class="bg-white dark:bg-slate-900 w-full max-w-md h-full overflow-y-auto p-6 border-r border-slate-200 dark:border-slate-800 shadow-2xl space-y-6">
+      <div class="flex items-center justify-between pb-4 border-b border-slate-200 dark:border-slate-800">
+        <div><h3 class="text-xl font-bold"><i class="fas fa-sliders text-blue-500"></i> Macluumaadkaaga Gali</h3><p class="text-xs text-slate-500 mt-1">Waxaad halkan ka beddeli kartaa macluumaadka bogga.</p></div>
+        <button id="close-editor-btn" class="p-2 rounded-lg bg-slate-100 dark:bg-slate-800"><i class="fas fa-times text-lg"></i></button>
+      </div>
+      <form id="live-customizer-form" class="space-y-4 text-xs sm:text-sm">
+        <div><label class="block font-semibold mb-1">Magacaaga Buuxa</label><input id="input-name" value="Salma Ahmed Muse" class="field"></div>
+        <div><label class="block font-semibold mb-1">Xirfadaada / Ciwaanka</label><input id="input-title" value="Software Engineer | Web Developer & Cybersecurity Enthusiast" class="field"></div>
+        <div><label class="block font-semibold mb-1">Fariinta Soo Dhaweynta</label><textarea id="input-hero-bio" rows="3" class="field">Waxaan ahay Software Engineer haysta Bachelor's Degree. Waxaan ku fiicanahay Web Development (HTML, CSS, JS, PHP, C#), Flutter Mobile Apps, IT Support, Networking, iyo Cybersecurity 🔐.</textarea></div>
+        <div class="grid grid-cols-2 gap-3">
+          <div><label class="block font-semibold mb-1">Email-ka</label><input type="email" id="input-email" value="salma.ahmed.muse9900@gmail.com" class="field"></div>
+          <div><label class="block font-semibold mb-1">Telefonka</label><input id="input-phone" value="+252 63 4640253" class="field"></div>
+        </div>
+        <div><label class="block font-semibold mb-1">Magaalada / Goobta</label><input id="input-location" value="Hargeisa, Somaliland" class="field"></div>
+        <div><label class="block font-semibold mb-1">GitHub Username</label><input id="input-github" value="salma-ahmed-muse" class="field"></div>
+        <div><label class="block font-semibold mb-1">Link-ga Sawirka</label><input id="input-avatar" value="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=800&q=80" class="field"></div>
+        <button type="button" id="apply-changes-btn" class="w-full py-3 bg-blue-600 hover:bg-blue-700 text-white font-bold rounded-xl">Kaydi & Cusboonaysii Bogga</button>
+      </form>
+    </div>
+  </div>
+
+  <nav class="fixed top-0 inset-x-0 bg-white/80 dark:bg-slate-950/80 backdrop-blur-md z-40 border-b border-slate-200 dark:border-slate-800">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8"><div class="flex items-center justify-between h-16">
+      <a href="#home" class="flex items-center gap-2 text-2xl font-extrabold"><span class="gradient-text" id="nav-logo-name">Portfolio</span><span class="w-2 h-2 rounded-full bg-blue-600 animate-ping"></span></a>
+      <div class="hidden lg:flex items-center gap-5 text-sm font-semibold">
+        <a href="#home">Home</a><a href="#about">About Me</a><a href="#skills">Skills</a><a href="#projects">Projects</a><a href="#cv">CV</a><a href="#contact">Contact</a><a href="#github">GitHub</a>
+        <button id="theme-toggle" aria-label="Beddel Mawduuca" class="p-2.5 rounded-xl bg-slate-100 dark:bg-slate-800"><i id="theme-icon" class="fas fa-sun"></i></button>
+      </div>
+      <div class="lg:hidden flex items-center gap-3"><button id="theme-toggle-mobile" class="p-2 rounded-lg bg-slate-100 dark:bg-slate-800"><i id="theme-icon-mobile" class="fas fa-sun"></i></button><button id="mobile-menu-btn" class="p-2.5 rounded-xl bg-slate-100 dark:bg-slate-800"><i class="fas fa-bars text-lg"></i></button></div>
+    </div></div>
+    <div id="mobile-menu" class="hidden lg:hidden bg-white/95 dark:bg-slate-950/95 px-6 pt-4 pb-6 space-y-2">
+      <a href="#home" class="mobile-nav-link block py-2">Home</a><a href="#about" class="mobile-nav-link block py-2">About Me</a><a href="#skills" class="mobile-nav-link block py-2">Skills</a><a href="#projects" class="mobile-nav-link block py-2">Projects</a><a href="#cv" class="mobile-nav-link block py-2">CV</a><a href="#contact" class="mobile-nav-link block py-2">Contact</a><a href="#github" class="mobile-nav-link block py-2">GitHub</a>
+    </div>
+  </nav>
+
+  <section id="home" class="min-h-screen pt-28 pb-16 flex items-center px-4 sm:px-6 lg:px-8">
+    <div class="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+      <div class="lg:col-span-7 space-y-6 text-center lg:text-left">
+        <div class="inline-flex items-center gap-2 px-4 py-2 bg-emerald-500/10 text-emerald-600 font-semibold rounded-full text-xs sm:text-sm">● Software Engineering Graduate | Open for Roles 🚀</div>
+        <h1 class="text-4xl sm:text-6xl font-black leading-tight">Kusoo Dhowow Portfolio-geyga<br><span class="gradient-text display-title-text">Software Engineer & Web Developer</span></h1>
+        <p id="display-hero-bio" class="text-base sm:text-lg text-slate-600 dark:text-slate-400 max-w-2xl leading-relaxed">Waxaan ahay Software Engineer haysta Bachelor's Degree. Waxaan ku fiicanahay Web Development (HTML, CSS, JS, PHP, C#), Flutter Mobile Apps, IT Support, Networking, iyo Cybersecurity 🔐.</p>
+        <div class="flex flex-wrap justify-center lg:justify-start gap-4"><a href="#projects" class="px-7 py-3.5 gradient-bg text-white font-semibold rounded-xl">Mashruucyada Daawo</a><a href="#contact" class="px-7 py-3.5 bg-slate-200 dark:bg-slate-800 font-semibold rounded-xl">Ila Soo Xiriir</a></div>
+        <div class="pt-6 border-t border-slate-200 dark:border-slate-800 flex items-center justify-center lg:justify-start gap-5 text-xl">
+          <a id="display-github-link" href="https://github.com/salma-ahmed-muse" target="_blank" rel="noopener"><i class="fab fa-github"></i></a><a href="https://linkedin.com" target="_blank" rel="noopener"><i class="fab fa-linkedin"></i></a><a id="display-email-mailto" href="mailto:salma.ahmed.muse9900@gmail.com"><i class="fas fa-envelope"></i></a>
+        </div>
+      </div>
+      <div class="lg:col-span-5 flex justify-center"><div class="relative w-72 sm:w-80 h-96 rounded-3xl overflow-hidden shadow-2xl"><img id="display-avatar-img" src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=800&q=80" alt="Salma Ahmed Muse" class="absolute inset-0 w-full h-full object-cover"><div class="absolute bottom-4 left-4 right-4 bg-slate-950/80 p-4 rounded-2xl text-white"><p id="display-name" class="font-bold text-lg">Salma Ahmed Muse</p><p class="text-xs text-blue-400 display-title-text">BSc in Software Engineering | Web & Security</p></div></div></div>
+    </div>
+  </section>
+
+  <section id="about" class="py-24 bg-white dark:bg-slate-900/60 border-y border-slate-200 dark:border-slate-800"><div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="text-center mb-14"><h2 class="text-xs font-bold uppercase tracking-widest text-blue-600 mb-2">Iga Baro Wax Badan</h2><p class="text-3xl sm:text-4xl font-extrabold">Kusaabsan <span class="gradient-text">Salma Ahmed Muse</span></p></div>
+    <div class="grid lg:grid-cols-2 gap-12 items-center"><div class="space-y-5 text-slate-600 dark:text-slate-300"><h3 class="text-2xl font-bold text-slate-900 dark:text-white">Software Engineer jecel dhisidda xalalka dhijitaalka ah iyo Amniga Software-ka.</h3><p>Waxaan dhammaystay <strong>Bachelor’s Degree in Software Engineering</strong>, waxaana ii dheer diploma-yo farsamo oo IT Support iyo Networking ah.</p><p>Hadafkaygu waa inaan horumariyo Web Development iyo Flutter Mobile Development, mustaqbalkana Master's Degree ka raadsado <strong>Cybersecurity 🔐</strong>.</p></div>
+    <div class="grid grid-cols-2 gap-5"><div class="stat-card"><i class="fas fa-laptop-code text-blue-500 text-2xl"></i><h4 class="text-2xl font-black mt-3">Software</h4><p>Engineering Graduate</p></div><div class="stat-card"><i class="fas fa-lock text-purple-500 text-2xl"></i><h4 class="text-2xl font-black mt-3">Security</h4><p>Master's Target Goal</p></div><div class="stat-card"><i class="fas fa-network-wired text-emerald-500 text-2xl"></i><h4 class="text-2xl font-black mt-3">IT & Net</h4><p>Support Diplomas</p></div><div class="stat-card"><i class="fas fa-mobile-screen text-pink-500 text-2xl"></i><h4 class="text-2xl font-black mt-3">Flutter</h4><p>Cross-Platform Dev</p></div></div></div>
+  </div></section>
+
+  <section id="skills" class="py-24"><div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8"><div class="text-center mb-14"><h2 class="text-xs font-bold uppercase tracking-widest text-blue-600 mb-2">Tignoolajiyada & Farsamada</h2><p class="text-3xl sm:text-4xl font-extrabold">Xirfadaha <span class="gradient-text">Farsamo</span></p></div>
+    <div class="grid md:grid-cols-3 gap-8">
+      <div class="skill-card"><h3 class="text-xl font-bold mb-5">Web & Software Dev</h3><p>HTML, CSS & JavaScript <b>92%</b></p><div class="bar"><span style="width:92%"></span></div><p>PHP & C# Programming <b>88%</b></p><div class="bar"><span style="width:88%"></span></div><p>SQL / MySQL <b>85%</b></p><div class="bar"><span style="width:85%"></span></div></div>
+      <div class="skill-card"><h3 class="text-xl font-bold mb-5">Mobile & Systems</h3><p>Flutter / Mobile Dev <b>82%</b></p><div class="bar"><span style="width:82%"></span></div><p>Git & Version Control <b>88%</b></p><div class="bar"><span style="width:88%"></span></div><p>Linux OS & Commands <b>80%</b></p><div class="bar"><span style="width:80%"></span></div></div>
+      <div class="skill-card"><h3 class="text-xl font-bold mb-5">IT, Net & Security 🔐</h3><p>Cybersecurity <b>85%</b></p><div class="bar"><span style="width:85%"></span></div><p>Networking <b>87%</b></p><div class="bar"><span style="width:87%"></span></div><p>IT Support <b>90%</b></p><div class="bar"><span style="width:90%"></span></div></div>
+    </div>
+  </div></section>
+
+  <section id="projects" class="py-24 bg-slate-100/70 dark:bg-slate-900/40 border-y border-slate-200 dark:border-slate-800"><div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="text-center mb-10"><h2 class="text-xs font-bold uppercase tracking-widest text-blue-600 mb-2">Portfolio Showcase</h2><p class="text-3xl sm:text-4xl font-extrabold">Mashruucyada <span class="gradient-text">Salma</span></p><p class="mt-3 text-slate-600 dark:text-slate-400">Web Applications, Mobile Apps iyo Cybersecurity & Networking Tools.</p></div>
+    <div class="flex flex-wrap justify-center gap-3 mb-10"><button class="project-filter-btn active" data-filter="all">Dhammaan</button><button class="project-filter-btn" data-filter="web">Web Dev (PHP / C#)</button><button class="project-filter-btn" data-filter="mobile">Flutter Mobile</button><button class="project-filter-btn" data-filter="security">Networking & Security 🔐</button></div>
+    <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+      <article class="project-card" data-category="web"><img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=700&q=80" alt="Web system"><div class="p-6"><h3 class="text-xl font-bold mb-2">Secure Institutional Management System</h3><p class="text-sm text-slate-600 dark:text-slate-400 mb-4">Web System ku dhisan PHP/C# iyo Database, leh authentication.</p><p class="text-xs">PHP · C# · MySQL</p><div class="mt-5 border-t pt-4"><a href="https://github.com/salma-ahmed-muse" target="_blank">GitHub <i class="fab fa-github"></i></a></div></div></article>
+      <article class="project-card" data-category="mobile"><img src="https://images.unsplash.com/photo-1512941937669-90a1b58e7e9c?auto=format&fit=crop&w=700&q=80" alt="Mobile app"><div class="p-6"><h3 class="text-xl font-bold mb-2">Cross-Platform Service App</h3><p class="text-sm text-slate-600 dark:text-slate-400 mb-4">Flutter application loogu talagalay adeegyada bulshada iyo IT Support.</p><p class="text-xs">Flutter · Dart · Firebase</p><div class="mt-5 border-t pt-4"><a href="https://github.com/salma-ahmed-muse" target="_blank">GitHub <i class="fab fa-github"></i></a></div></div></article>
+      <article class="project-card" data-category="security"><img src="https://images.unsplash.com/photo-1558494949-ef010cbdcc31?auto=format&fit=crop&w=700&q=80" alt="Network security"><div class="p-6"><h3 class="text-xl font-bold mb-2">Network Security Audit Tool</h3><p class="text-sm text-slate-600 dark:text-slate-400 mb-4">Qalab lagu hubiyo ammaanka shabakadda iyo IT infrastructure.</p><p class="text-xs">Linux · Networking · Git</p><div class="mt-5 border-t pt-4"><a href="https://github.com/salma-ahmed-muse" target="_blank">GitHub <i class="fab fa-github"></i></a></div></div></article>
+    </div>
+  </div></section>
+
+  <section id="cv" class="py-24"><div class="max-w-5xl mx-auto px-4"><div class="p-8 sm:p-12 rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-xl flex flex-col md:flex-row items-center justify-between gap-8"><div><i class="fas fa-file-pdf text-red-500 text-3xl"></i><h3 class="text-2xl font-extrabold mt-4">Curriculum Vitae (CV) - Salma</h3><p class="text-slate-600 dark:text-slate-400 mt-3">Bachelor’s Degree in Software Engineering, IT Support, Networking iyo xirfadaha farsamo.</p></div><button id="view-cv-btn" class="px-6 py-3 bg-blue-600 text-white font-semibold rounded-xl"><i class="fas fa-eye"></i> Daawo CV-ga</button></div></div></section>
+  <div id="cv-modal" class="fixed inset-0 z-50 hidden opacity-0 bg-slate-950/80 backdrop-blur-sm p-4 flex items-center justify-center"><div class="bg-white dark:bg-slate-900 rounded-3xl max-w-3xl w-full max-h-[90vh] overflow-y-auto p-8"><button id="close-cv-btn" class="float-right text-xl"><i class="fas fa-times"></i></button><h2 id="cv-modal-name" class="text-2xl font-black">Salma Ahmed Muse</h2><p id="cv-modal-title" class="text-blue-600 font-semibold">Software Engineer | Web Developer & Cybersecurity Enthusiast</p><p id="cv-modal-contact" class="text-xs text-slate-500 mt-2">Hargeisa, Somaliland | salma.ahmed.muse9900@gmail.com | +252 63 4640253</p><hr class="my-5"><h3 class="font-bold mb-2">Waxbarashada</h3><p>Bachelor’s Degree in Software Engineering — Graduated</p><p>Diplomas in IT Support & Networking</p><h3 class="font-bold mt-5 mb-2">Hadafka</h3><p>Waxaan raadinayaa fursado Web Development & Software Engineering, iyo Master's Degree / Scholarships ee Cybersecurity 🔐.</p><button id="close-cv-bottom-btn" class="mt-6 px-5 py-2 bg-slate-200 dark:bg-slate-800 rounded-xl">Xir CV-ga</button></div></div>
+
+  <section id="contact" class="py-24 bg-slate-100/50 dark:bg-slate-900/30"><div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8"><div class="text-center mb-14"><h2 class="text-xs font-bold uppercase tracking-widest text-blue-600 mb-2">Aan Wada Hadalno</h2><p class="text-3xl sm:text-4xl font-extrabold">Ilaa <span class="gradient-text">Soo Xiriir</span></p></div>
+    <div class="grid lg:grid-cols-2 gap-10"><div class="space-y-5"><div class="contact-card"><i class="fas fa-envelope text-blue-500"></i><div><small>Email-ka</small><p id="display-email" class="font-bold">salma.ahmed.muse9900@gmail.com</p></div></div><div class="contact-card"><i class="fas fa-phone text-emerald-500"></i><div><small>Telefonka</small><p id="display-phone" class="font-bold">+252 63 4640253</p></div></div><div class="contact-card"><i class="fas fa-location-dot text-purple-500"></i><div><small>Goobta</small><p id="display-location" class="font-bold">Hargeisa, Somaliland</p></div></div></div>
+    <form id="contact-form" class="p-8 rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-xl space-y-5"><div class="grid sm:grid-cols-2 gap-5"><div><label class="block text-sm font-semibold mb-2">Magacaaga *</label><input id="contact-name" required class="field" placeholder="Gali magacaaga"></div><div><label class="block text-sm font-semibold mb-2">Email-kaaga *</label><input id="contact-email" type="email" required class="field" placeholder="magac@domain.com"></div></div><div><label class="block text-sm font-semibold mb-2">Mawduuca</label><input id="contact-subject" class="field" placeholder="Web Development / Job Opportunity"></div><div><label class="block text-sm font-semibold mb-2">Fariintaada *</label><textarea id="contact-message" rows="5" required class="field" placeholder="Halkan ku qor fariintaada..."></textarea></div><button type="submit" class="w-full py-3.5 gradient-bg text-white font-semibold rounded-xl"><i class="fas fa-paper-plane mr-2"></i> Dir Fariinta</button></form></div>
+  </div></section>
+
+  <section id="github" class="py-20"><div class="max-w-7xl mx-auto px-4"><div class="p-8 rounded-3xl bg-slate-900 text-white shadow-2xl"><p class="text-sm text-slate-300">@<span id="display-github-handle">salma-ahmed-muse</span></p><h3 class="text-2xl font-bold mt-3">Axdiga koodhka & Horumarinta Software-ka.</h3><p class="text-slate-400 my-4">Ka eeg GitHub-ka koodhadhkayga PHP, C#, Flutter iyo mashruucyada cybersecurity-ka.</p><a id="display-github-btn" href="https://github.com/salma-ahmed-muse" target="_blank" rel="noopener" class="inline-block px-6 py-3 bg-white text-slate-900 font-bold rounded-xl"><i class="fab fa-github"></i> Booqo GitHub Profile</a></div></div></section>
+
+  <footer class="py-10 bg-slate-950 text-slate-400 border-t border-slate-800 text-sm"><div class="max-w-7xl mx-auto px-4 flex flex-col md:flex-row items-center justify-between gap-5"><strong class="gradient-text text-xl">Salma Ahmed Muse</strong><p class="text-center">© <span id="year"></span> <span id="footer-name">Salma Ahmed Muse</span>. Xuquuqda oo dhan waa la ilaaliyay.</p><div class="flex gap-5 text-lg"><a href="https://github.com/salma-ahmed-muse" target="_blank"><i class="fab fa-github"></i></a><a href="mailto:salma.ahmed.muse9900@gmail.com"><i class="fas fa-envelope"></i></a></div></div></footer>
+</body>
+</html>
